@@ -22,9 +22,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
-        with:
+
+      - name: Instalar paquetes Android
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
           packages: |
             platform-tools
             platforms;android-35
