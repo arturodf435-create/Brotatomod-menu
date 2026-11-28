@@ -15,7 +15,7 @@ jobs:
       - name: Preparar Java
         uses: actions/setup-java@v4
         with:
-          distribution: temuri
+          distribution: temurin
           java-version: '17'
 
 
